@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Libros del Autor</title>
+    <style>
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ECF0F1; 
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container-list {
+            background-color: #FFFFFF;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 900px; 
+            margin: auto;
+        }
+        
+
+        .top-actions { 
+            margin-bottom: 25px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498DB;
+        }
+
+        h1 {
+            color: #2C3E50;
+            font-weight: 700;
+            font-size: 1.8em;
+            margin: 0;
+        }
+
+        .btn-new {
+            background-color: #3498DB;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.3s, transform 0.2s;
+            font-weight: 600;
+        }
+
+        .btn-new:hover {
+            background-color: #2980B9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        thead th {
+            background-color: #3498DB; 
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            border: none;
+            border-bottom: 2px solid #2980B9;
+        }
+
+        tbody tr {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid #ECF0F1;
+            transition: background-color 0.3s;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #F8F9FA;
+        }
+
+        tbody tr:hover {
+            background-color: #EAF2F8;
+        }
+
+        td {
+            padding: 12px 15px;
+            color: #2C3E50;
+            border: none;
+            border-right: 1px solid #ECF0F1;
+        }
+
+        td:last-child {
+            border-right: none;
+        }
+
+ 
+        .action-link {
+            color: #3498DB;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+            margin: 0 5px;
+            white-space: nowrap;
+        }
+
+        .action-link:hover {
+            color: #2980B9;
+            text-decoration: underline;
+        }
+
+        .delete-link {
+            color: #E74C3C;
+        }
+
+        .delete-link:hover {
+            color: #C0392B;
+        }
+
+        .separator {
+            color: #BDC3C7;
+        }
+        
+
+        .empty-row td {
+            font-style: italic;
+            color: #7F8C8D;
+            padding: 20px 15px;
+        }
+        
+
+        .btn-volver {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.3s, transform 0.2s;
+            font-weight: 600;
+            
+            background-color: #95A5A6; 
+            color: white;
+        }
+
+        .btn-volver:hover {
+            background-color: #7F8C8D;
+            transform: translateY(-1px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container-list">
+        <div class="top-actions">
+            <h1>Libros de <span th:text="${autor.nombreCompleto}">[Nombre del Autor]</span></h1>
+            <a th:href="@{/libros/nuevo/{autorId}(autorId=${autor.id})}" class="btn-new">+ Nuevo Libro</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Género</th>
+                    <th style="width: 150px; text-align: center;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="libro : ${libros}">
+                    <td th:text="${libro.id}"></td>
+                    <td th:text="${libro.titulo}"></td>
+                    <td th:text="${libro.genero}"></td>
+                    <td style="text-align: center;">
+                        <a th:href="@{/libros/editar/{libroId}(libroId=${libro.id})}" class="action-link">Editar</a> 
+                        <span class="separator">|</span>
+                        <a th:href="@{/libros/eliminar/{libroId}(libroId=${libro.id})}" 
+                            onclick="return confirm('¿Eliminar este libro?');"
+                            class="action-link delete-link">Eliminar</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(libros)}" class="empty-row">
+                    <td colspan="4" style="text-align:center;">No hay libros registrados para este autor.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a th:href="@{/autores}" class="btn-volver">← Volver a Autores</a>
+    </div>
+
+</body>
+</html>

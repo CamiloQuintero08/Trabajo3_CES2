@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Autores (Tabla Principal)</title>
+    <style>
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ECF0F1;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container-list {
+            background-color: #FFFFFF;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .main-title {
+            color: #2C3E50;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498DB;
+        }
+
+        .success-msg {
+            background-color: #E8F8F5; 
+            color: #27AE60;
+            padding: 10px;
+            border: 1px solid #2ECC71;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .error-msg {
+            background-color: #FADBD8; 
+            color: #E74C3C;
+            padding: 10px;
+            border: 1px solid #E74C3C;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            display: block;
+        }
+        .success { color: #27AE60; }
+        .error { color: #E74C3C; }
+
+
+        .search-box {
+            padding: 15px;
+            background-color: #F8F9FA;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid #EAECEE;
+        }
+
+        .search-form label {
+            font-weight: 600;
+            margin-right: 15px;
+            color: #2C3E50;
+            display: inline-block;
+        }
+
+        .search-input {
+            padding: 8px 12px;
+            border: 1px solid #BDC3C7;
+            border-radius: 5px;
+            width: 150px;
+            margin-right: 10px;
+        }
+        
+        .input-group {
+            display: inline-flex;
+            align-items: center;
+        }
+
+   
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+            display: inline-block;
+            line-height: normal; 
+        }
+        
+        .btn-primary {
+            background-color: #3498DB;
+            color: white;
+            font-size: 16px;
+            padding: 10px 20px;
+        }
+        .btn-primary:hover {
+            background-color: #2980B9;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: #95A5A6;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #7F8C8D;
+            transform: translateY(-1px);
+        }
+
+        .btn-search {
+            background-color: #3498DB;
+            color: white;
+        }
+        .btn-search:hover {
+            background-color: #2980B9;
+        }
+
+        .action-bar {
+            margin-bottom: 20px;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #BDC3C7;
+            margin: 20px 0;
+        }
+        
+     
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        thead th {
+            background-color: #3498DB;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            border: none;
+            border-bottom: 2px solid #2980B9;
+        }
+
+        tbody tr {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid #ECF0F1;
+            transition: background-color 0.3s;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #F8F9FA;
+        }
+
+        tbody tr:hover {
+            background-color: #EAF2F8;
+        }
+
+        td {
+            padding: 12px 15px;
+            color: #2C3E50;
+            border: none;
+            border-right: 1px solid #ECF0F1;
+        }
+
+        td:last-child {
+            border-right: none;
+        }
+
+        .actions-column {
+            text-align: center !important;
+            white-space: nowrap;
+        }
+
+        .action-link {
+            color: #3498DB;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+            margin: 0 5px;
+            white-space: nowrap;
+        }
+
+        .action-link:hover {
+            color: #2980B9;
+            text-decoration: underline;
+        }
+
+        .delete-link {
+            color: #E74C3C;
+        }
+
+        .delete-link:hover {
+            color: #C0392B;
+        }
+
+        .separator {
+            color: #BDC3C7;
+        }
+
+       
+        .pagination {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #ECF0F1;
+            text-align: right;
+            font-size: 16px;
+            color: #7F8C8D;
+        }
+
+        .page-link {
+            color: #3498DB;
+            text-decoration: none;
+            margin-left: 15px;
+            padding: 5px 10px;
+            border: 1px solid #3498DB;
+            border-radius: 5px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .page-link:hover {
+            background-color: #3498DB;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-list">
+
+        <h1 class="main-title">Gestión de Autores</h1>
+
+        <p th:if="${success}" th:text="${success}" class="success-msg"></p>
+        
+        <div class="search-box">
+            <form th:action="@{/autores/buscar}" method="get" class="search-form">
+                <label>Buscar Autor por ID:</label>
+                <div class="input-group">
+                    <input type="number" name="idBusqueda" placeholder="Ingrese ID" required class="search-input" />
+                    <button type="submit" class="btn btn-search">Buscar</button>
+                    <a th:href="@{/autores}" class="btn btn-secondary">Mostrar Todos</a>
+                </div>
+            </form>
+            <p th:if="${error}" th:text="${error}" class="error-msg"></p>
+        </div>
+        
+        <div class="action-bar">
+            <a th:href="@{/autores/nuevo}" class="btn btn-primary">+ Ingresar Nuevo Autor</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre Completo</th>
+                    <th>Email</th>
+                    <th>Categoría</th>
+                    <th class="actions-column">Acciones Autor</th> 
+                    <th class="actions-column">Gestión de Relaciones</th> 
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="autor : ${autores}">
+                    <td th:text="${autor.id}">1</td>
+                    <td th:text="${autor.nombreCompleto}">Juan Perez</td>
+                    <td th:text="${autor.emailContacto}">juan@mail.com</td>
+                    <td th:text="${autor.categoria}">NOVELISTA</td>
+                    <td>
+                        <a th:href="@{/autores/editar/{id}(id=${autor.id})}" class="action-link">Editar</a> 
+                        <span class="separator">|</span>
+                        <a th:href="@{/autores/eliminar/{id}(id=${autor.id})}" 
+                            onclick="return confirm('¿Está seguro de eliminar este autor y todas sus relaciones (Ficha, Libros, Géneros)?');"
+                            class="action-link delete-link">Eliminar</a>
+                    </td>
+                    <td>
+                        <a th:href="@{/fichas/{autorId}(autorId=${autor.id})}" class="action-link">Ver Ficha</a>
+                        <span class="separator">|</span> 
+                        <a th:href="@{/libros/autor/{autorId}(autorId=${autor.id})}" class="action-link">Ver Libros</a>
+                        <span class="separator">|</span>
+                        <a th:href="@{/generos/asignar/{autorId}(autorId=${autor.id})}" class="action-link">Asignar Géneros</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            <span th:text="'Página ' + ${currentPage}">Página 1</span>
+            <a th:if="${currentPage > 1}" th:href="@{/autores(page=${currentPage - 1})}" class="page-link">← Anterior</a>
+            <a th:href="@{/autores(page=${currentPage + 1})}" class="page-link">Siguiente →</a> 
+        </div>
+
+    </div>
+
+</body>
+</html>
