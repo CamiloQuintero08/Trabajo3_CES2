@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Géneros</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #ECF0F1; }
+        h1 { color: #2C3E50; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        th, td { padding: 12px 15px; text-align: left; }
+        th { background-color: #3498DB; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        a.button { padding: 6px 12px; text-decoration: none; border-radius: 4px; font-weight: 500; margin-right: 5px; display: inline-block; }
+        a.edit { background-color: #27AE60; color: white; }
+        a.edit:hover { background-color: #1E8449; }
+        a.delete { background-color: #E74C3C; color: white; }
+        a.delete:hover { background-color: #C0392B; }
+        a.create { background-color: #2980B9; color: white; margin-bottom: 10px; display: inline-block; }
+        a.create:hover { background-color: #2471A3; }
+        a.back { background-color: #7F8C8D; color: white; margin-bottom: 10px; display: inline-block; }
+        a.back:hover { background-color: #626D70; }
+        .success { color: green; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>Listado de Géneros</h1>
+
+<!-- Mensajes flash -->
+<div th:if="${success}" class="success" th:text="${success}"></div>
+
+<!-- Botones principales -->
+<a class="button create" th:href="@{/generos/nuevo}">+ Crear Nuevo Género</a>
+<a class="button back" th:href="@{/autores}">← Volver a Autores</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Público Objetivo</th>
+            <th>Popularidad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="genero : ${generos}">
+            <td th:text="${genero.id}"></td>
+            <td th:text="${genero.nombre}"></td>
+            <td th:text="${genero.descripcion}"></td>
+            <td th:text="${genero.publicoObjetivo}"></td>
+            <td th:text="${genero.popularidadNivel}"></td>
+            <td>
+                <a class="button edit" th:href="@{|/generos/editar/${genero.id}|}">Editar</a>
+                <a class="button delete" th:href="@{|/generos/eliminar/${genero.id}|}"
+                   onclick="return confirm('¿Está seguro de eliminar este género?');">Eliminar</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

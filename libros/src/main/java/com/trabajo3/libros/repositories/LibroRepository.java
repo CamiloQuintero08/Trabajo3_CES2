@@ -27,6 +27,12 @@ public class LibroRepository implements DAO<Libro> {
             libro.setTitulo(rs.getString("titulo"));
             libro.setGenero(rs.getString("genero"));
             libro.setAutorId(rs.getInt("autor_id"));
+            
+            // Campos faltantes
+            libro.setIsbn(rs.getString("isbn"));
+            libro.setNumeroPaginas(rs.getInt("numero_paginas"));
+            libro.setFechaPublicacion(rs.getDate("fecha_publicacion").toLocalDate());
+
             return libro;
         }
     };
@@ -49,8 +55,20 @@ public class LibroRepository implements DAO<Libro> {
 
     @Override
     public void crear(Libro libro) {
-        String sql = "INSERT INTO libro (titulo, genero, autor_id) VALUES (?, ?, ?)";
-        jdbcTemplate.update(sql, libro.getTitulo(), libro.getGenero(), libro.getAutorId());
+        String sql = """
+            INSERT INTO libro 
+            (titulo, genero, autor_id, isbn, numero_paginas, fecha_publicacion) 
+            VALUES (?, ?, ?, ?, ?, ?)
+        """;
+
+        jdbcTemplate.update(sql,
+            libro.getTitulo(),
+            libro.getGenero(),
+            libro.getAutorId(),
+            libro.getIsbn(),
+            libro.getNumeroPaginas(),
+            java.sql.Date.valueOf(libro.getFechaPublicacion())
+        );
     }
 
     @Override
@@ -65,8 +83,20 @@ public class LibroRepository implements DAO<Libro> {
 
     @Override
     public void editar(Libro libro) {
-        String sql = "UPDATE libro SET titulo=?, genero=? WHERE id=?";
-        jdbcTemplate.update(sql, libro.getTitulo(), libro.getGenero(), libro.getId());
+        String sql = """
+            UPDATE libro 
+            SET titulo=?, genero=?, isbn=?, numero_paginas=?, fecha_publicacion=? 
+            WHERE id=?
+        """;
+
+        jdbcTemplate.update(sql,
+            libro.getTitulo(),
+            libro.getGenero(),
+            libro.getIsbn(),
+            libro.getNumeroPaginas(),
+            java.sql.Date.valueOf(libro.getFechaPublicacion()),
+            libro.getId()
+        );
     }
 
     @Override
@@ -75,3 +105,4 @@ public class LibroRepository implements DAO<Libro> {
         jdbcTemplate.update(sql, id);
     }
 }
+

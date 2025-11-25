@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="${libro.id == 0} ? 'Nuevo Libro' : 'Editar Libro'">Formulario Libro</title>
-    <style>
 
+    <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #ECF0F1; 
+            background-color: #ECF0F1;
             margin: 0;
             padding: 20px;
             display: flex;
@@ -33,9 +33,7 @@
             font-weight: 600;
         }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+        .form-group { margin-bottom: 20px; }
 
         label {
             display: block;
@@ -51,9 +49,7 @@
             border-radius: 6px;
             box-sizing: border-box;
             transition: border-color 0.3s, box-shadow 0.3s;
-            color: #2C3E50;
             font-size: 16px;
-            background-color: #FFFFFF;
         }
 
         .input-field:focus {
@@ -62,12 +58,12 @@
             outline: none;
         }
 
-        .error-msg { 
-            color: #E74C3C; 
-            font-size: 0.9em; 
-            margin-top: 5px; 
-            display: block; 
-        } 
+        .error-msg {
+            color: #E74C3C;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: block;
+        }
 
         .button-group {
             margin-top: 30px;
@@ -90,7 +86,6 @@
         .btn-primary {
             background-color: #3498DB;
             color: white;
-            border: none;
         }
 
         .btn-primary:hover {
@@ -102,10 +97,6 @@
         .btn-secondary {
             background-color: #95A5A6;
             color: white;
-            line-height: 1.25;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
         }
 
         .btn-secondary:hover {
@@ -115,27 +106,52 @@
         }
     </style>
 </head>
+
 <body>
 
 <div class="container">
-    <h2 th:text="${libro.id == 0} ? 'Nuevo Libro' : 'Editar Libro'">Formulario Libro</h2>
+
+    <h2 th:text="${libro.id == 0} ? 'Nuevo Libro' : 'Editar Libro'"></h2>
 
     <form th:action="@{/libros/guardar}" th:object="${libro}" method="post">
 
         <input type="hidden" th:field="*{id}" />
         <input type="hidden" th:field="*{autorId}" />
 
+        <!-- TÍTULO -->
         <div class="form-group">
             <label for="titulo">Título:</label>
-            <input type="text" id="titulo" th:field="*{titulo}" placeholder="Ingrese el título del libro" class="input-field" />
+            <input type="text" id="titulo" th:field="*{titulo}" placeholder="Ingrese el título" class="input-field" />
             <span th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}" class="error-msg"></span>
         </div>
 
+        <!-- ISBN -->
+        <div class="form-group">
+            <label for="isbn">ISBN:</label>
+            <input type="text" id="isbn" th:field="*{isbn}" placeholder="Ingrese el ISBN" class="input-field"/>
+            <span th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}" class="error-msg"></span>
+        </div>
+
+        <!-- NUMERO DE PÁGINAS -->
+        <div class="form-group">
+            <label for="numeroPaginas">Número de páginas:</label>
+            <input type="number" id="numeroPaginas" th:field="*{numeroPaginas}" placeholder="Ej: 230" class="input-field"/>
+            <span th:if="${#fields.hasErrors('numeroPaginas')}" th:errors="*{numeroPaginas}" class="error-msg"></span>
+        </div>
+
+        <!-- FECHA PUBLICACIÓN -->
+        <div class="form-group">
+            <label for="fechaPublicacion">Fecha de publicación:</label>
+            <input type="date" id="fechaPublicacion" th:field="*{fechaPublicacion}" class="input-field"/>
+            <span th:if="${#fields.hasErrors('fechaPublicacion')}" th:errors="*{fechaPublicacion}" class="error-msg"></span>
+        </div>
+
+        <!-- GÉNERO -->
         <div class="form-group">
             <label for="genero">Género:</label>
             <select id="genero" th:field="*{genero}" class="input-field">
-                <option value="" disabled th:selected="${libro.genero == null}">-- Seleccione Género --</option>
-                <option th:each="g : ${generos}" th:value="${g}" th:text="${g}" th:selected="${g == libro.genero}"></option>
+                <option value="" disabled>-- Seleccione Género --</option>
+                <option th:each="g : ${generos}" th:value="${g}" th:text="${g}"></option>
             </select>
             <span th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}" class="error-msg"></span>
         </div>
@@ -144,9 +160,9 @@
             <button type="submit" class="btn btn-primary">Guardar</button>
             <a th:href="@{/libros/autor/{autorId}(autorId=${libro.autorId})}" class="btn btn-secondary">Cancelar</a>
         </div>
+
     </form>
 </div>
 
 </body>
 </html>
-

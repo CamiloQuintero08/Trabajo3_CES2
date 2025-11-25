@@ -1,171 +1,56 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Ficha del Autor</title>
+    <title>Formulario Ficha</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #ECF0F1; 
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
-        }
-
-        .container {
-            background-color: #FFFFFF;
-            padding: 30px 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 600px; 
-        }
-
-
-        h2 {
-            color: #2C3E50; 
-            border-bottom: 2px solid #3498DB; 
-            padding-bottom: 10px;
-            margin-bottom: 30px;
-            font-weight: 600;
-        }
-
-  
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: #2C3E50;
-        }
-
-
-        .input-field {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #BDC3C7; 
-            border-radius: 6px;
-            box-sizing: border-box;
-            transition: border-color 0.3s, box-shadow 0.3s;
-            color: #2C3E50;
-            font-size: 16px;
-            background-color: #FFFFFF;
-        }
-
-
-        textarea {
-             width: 100%;
-             padding: 12px;
-             border: 1px solid #BDC3C7;
-             border-radius: 6px;
-             box-sizing: border-box;
-             transition: border-color 0.3s, box-shadow 0.3s;
-             color: #2C3E50;
-             font-size: 16px;
-             background-color: #FFFFFF;
-             resize: vertical;
-        }
-
-        .input-field:focus, textarea:focus {
-            border-color: #3498DB; 
-            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
-            outline: none;
-        }
-
-        .error-msg { 
-            color: #E74C3C; 
-            font-size: 0.9em; 
-            margin-top: 5px; 
-            display: block; 
-        } 
-
-   
-        .button-group {
-            margin-top: 30px;
-            display: flex;
-            gap: 15px;
-        }
-
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-            text-decoration: none;
-            text-align: center;
-            transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
-            font-weight: 600;
-        }
-
-  
-        .btn-primary {
-            background-color: #3498DB;
-            color: white;
-            border: none;
-        }
-
-        .btn-primary:hover {
-            background-color: #2980B9;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-     
-        .btn-secondary {
-            background-color: #95A5A6;
-            color: white;
-            line-height: 1.25;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-secondary:hover {
-            background-color: #7F8C8D;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
+        body { font-family: Arial, sans-serif; background-color: #ECF0F1; padding: 20px; display: flex; justify-content: center; }
+        .container { background: white; padding: 25px 35px; border-radius: 10px; max-width: 600px; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #3498DB; border-bottom: 2px solid #3498DB; padding-bottom: 10px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #BDC3C7; box-sizing: border-box; }
+        input:focus, textarea:focus { border-color: #3498DB; outline: none; }
+        .error-msg { color: #E74C3C; font-size: 0.9em; }
+        .button-group { margin-top: 20px; display: flex; gap: 10px; }
+        .btn { padding: 10px 15px; border-radius: 5px; cursor: pointer; text-decoration: none; color: white; border: none; font-weight: bold; }
+        .btn-primary { background-color: #3498DB; }
+        .btn-primary:hover { background-color: #2980B9; }
+        .btn-secondary { background-color: #95A5A6; }
+        .btn-secondary:hover { background-color: #7F8C8D; }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h2 th:text="'Ficha de ' + ${autor.nombreCompleto}">Ficha del Autor</h2>
+<div class="container">
+    <h2 th:text="'Ficha de ' + ${autor.nombreCompleto}">Ficha del Autor</h2>
 
-        <form th:action="@{/fichas/guardar}" th:object="${ficha}" method="post">
+    <form th:action="@{/fichas/guardar}" th:object="${ficha}" method="post">
+        <input type="hidden" th:field="*{autorId}"/>
 
-            <input type="hidden" th:field="*{autorId}" />
+        <div class="form-group">
+            <label for="sitioWeb">Sitio Web:</label>
+            <input type="text" id="sitioWeb" th:field="*{sitioWeb}"/>
+            <span th:if="${#fields.hasErrors('sitioWeb')}" th:errors="*{sitioWeb}" class="error-msg"></span>
+        </div>
 
-            <div class="form-group">
-                <label for="sitioWeb">Sitio Web:</label>
-                <input type="text" id="sitioWeb" th:field="*{sitioWeb}" class="input-field" /> 
-                <span th:if="${#fields.hasErrors('sitioWeb')}" th:errors="*{sitioWeb}" class="error-msg"></span>
-            </div>
+        <div class="form-group">
+            <label for="biografiaBreve">Biografía Breve:</label>
+            <textarea id="biografiaBreve" rows="4" th:field="*{biografiaBreve}"></textarea>
+            <span th:if="${#fields.hasErrors('biografiaBreve')}" th:errors="*{biografiaBreve}" class="error-msg"></span>
+        </div>
 
-            <div class="form-group">
-                <label for="biografiaBreve">Biografía Breve:</label>
-                <textarea id="biografiaBreve" th:field="*{biografiaBreve}" rows="4" cols="40"></textarea> 
-                <span th:if="${#fields.hasErrors('biografiaBreve')}" th:errors="*{biografiaBreve}" class="error-msg"></span>
-            </div>
+        <div class="form-group">
+            <label for="agenciaLiteraria">Agencia Literaria:</label>
+            <input type="text" id="agenciaLiteraria" th:field="*{agenciaLiteraria}"/>
+            <span th:if="${#fields.hasErrors('agenciaLiteraria')}" th:errors="*{agenciaLiteraria}" class="error-msg"></span>
+        </div>
 
-            <div class="form-group">
-                <label for="agenciaLiteraria">Agencia Literaria:</label>
-                <input type="text" id="agenciaLiteraria" th:field="*{agenciaLiteraria}" class="input-field" />
-                <span th:if="${#fields.hasErrors('agenciaLiteraria')}" th:errors="*{agenciaLiteraria}" class="error-msg"></span>
-            </div>
-
-            <div class="button-group">
-                <button type="submit" class="btn btn-primary">Guardar Ficha</button>
-                <a th:href="@{/fichas/{id}(id=${autor.id})}" class="btn btn-secondary">Cancelar</a>
-            </div>
-        </form>
-    </div>
+        <div class="button-group">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a th:href="@{/fichas/{autorId}(autorId=${autor.id})}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
 
 </body>
 </html>

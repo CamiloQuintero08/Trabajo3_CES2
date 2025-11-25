@@ -3,91 +3,31 @@
 <head>
     <title>Ficha del Autor</title>
     <style>
-    
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #ECF0F1; /* Fondo gris claro */
-            margin: 0;
-            padding: 40px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
-        }
-
-        .ficha-container {
-            background-color: #FFFFFF;
-            padding: 30px 40px;
-            border-radius: 10px;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); 
-            width: 100%;
-            max-width: 600px;
-        }
-
-
-        h1 {
-            color: #2C3E50; 
-            border-bottom: 3px solid #3498DB; 
-            padding-bottom: 15px;
-            margin-bottom: 30px;
-            font-weight: 700;
-            font-size: 1.8em;
-        }
-
-       
-        p {
-            margin-bottom: 15px;
-            font-size: 1.1em;
-            color: #555;
-            padding: 8px 0;
-            border-bottom: 1px dashed #E0E0E0;
-        }
-        
-        strong {
-            color: #2C3E50;
-            font-weight: 600;
-            display: inline-block;
-            width: 150px; 
-        }
-        
-        /* Enlace de Volver/Acciones */
-        .btn-volver {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-            text-decoration: none;
-            text-align: center;
-            transition: background-color 0.3s, transform 0.2s;
-            font-weight: 600;
-            
-            background-color: #95A5A6;
-            color: white;
-        }
-
-        .btn-volver:hover {
-            background-color: #7F8C8D; 
-            transform: translateY(-1px);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
+        body { font-family: Arial, sans-serif; background-color: #ECF0F1; padding: 30px; display: flex; justify-content: center; }
+        .ficha-container { background: white; padding: 25px 35px; border-radius: 10px; max-width: 600px; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #3498DB; border-bottom: 2px solid #3498DB; padding-bottom: 10px; margin-bottom: 20px; }
+        p { margin-bottom: 10px; font-size: 1em; }
+        strong { display: inline-block; width: 150px; color: #2C3E50; }
+        .btn { margin-top: 20px; padding: 10px 20px; border-radius: 5px; background-color: #95A5A6; color: white; text-decoration: none; display: inline-block; }
+        .btn:hover { background-color: #7F8C8D; }
     </style>
 </head>
 <body>
 
-    <div class="ficha-container">
-        <h1>Ficha del Autor</h1>
+<div class="ficha-container">
+    <h1 th:text="'Ficha de ' + ${autor.nombreCompleto}">Ficha del Autor</h1>
 
-        <p><strong>ID:</strong> <span th:text="${autor.id}"></span></p>
-        <p><strong>Nombre Completo:</strong> <span th:text="${autor.nombreCompleto}"></span></p>
-        <p><strong>Email:</strong> <span th:text="${autor.emailContacto}"></span></p>
-        <p><strong>Categoría:</strong> <span th:text="${autor.categoria}"></span></p>
-        <p><strong>Fecha de nacimiento:</strong> <span th:text="${autor.fechaNacimiento}"></span></p>
-    
-        <a th:href="@{/autores}" class="btn-volver">← Volver a la Lista de Autores</a>
-    </div>
+    <p><strong>ID:</strong> <span th:text="${autor.id}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${autor.emailContacto}"></span></p>
+    <p><strong>Categoría:</strong> <span th:text="${autor.categoria}"></span></p>
+
+    <p><strong>Sitio Web:</strong> <span th:text="${ficha != null ? ficha.sitioWeb : '—'}"></span></p>
+    <p><strong>Biografía:</strong> <span th:text="${ficha != null ? ficha.biografiaBreve : '—'}"></span></p>
+    <p><strong>Agencia:</strong> <span th:text="${ficha != null ? ficha.agenciaLiteraria : '—'}"></span></p>
+
+    <a th:href="@{/autores}" class="btn">← Volver</a>
+    <a th:href="@{/fichas/form/{autorId}(autorId=${autor.id})}" class="btn">Editar Ficha</a>
+</div>
 
 </body>
 </html>

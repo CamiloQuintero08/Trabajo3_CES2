@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Géneros Asignados</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #ECF0F1; }
+        h2 { color: #2C3E50; margin-bottom: 5px; }
+        h3 { color: #7F8C8D; margin-top: 15px; }
+        p { margin-top: 5px; color: #34495E; }
+        hr { margin: 15px 0; border: 0; border-top: 1px solid #ccc; }
+
+        ul { 
+            list-style-type: disc; 
+            margin-left: 20px; 
+            background: #fff; 
+            padding: 15px; 
+            border-radius: 6px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .success { 
+            color: green; 
+            font-weight: bold; 
+            margin-top: 10px; 
+        }
+
+        a {
+            margin-right: 15px; 
+            text-decoration: none; 
+            color: #2980B9; 
+            font-weight: 500;
+        }
+
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <h2 th:text="'Géneros Asignados a: ' + ${autor.nombreCompleto}">Géneros Asignados</h2>
+    <p>ID de Autor: <span th:text="${autor.id}"></span></p>
+    <hr/>
+
+    <p th:if="${success}" th:text="${success}" class="success"></p>
+
+    <div style="margin-bottom: 20px;">
+        <a th:href="@{/generos/asignar/{autorId}(autorId=${autor.id})}">✏️ Editar Asignaciones</a>
+        <a th:href="@{/autores}">← Volver a Autores</a>
+    </div>
+
+    <h3 th:if="${generos.isEmpty()}">Este autor no tiene géneros asignados.</h3>
+    
+    <ul th:unless="${generos.isEmpty()}">
+        <li th:each="genero : ${generos}" th:text="${genero.nombre}">Nombre del Género</li>
+    </ul>
+
+</body>
+</html>
