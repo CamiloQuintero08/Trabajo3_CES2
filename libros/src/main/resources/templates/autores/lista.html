@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>Lista de Autores</title>
@@ -83,10 +84,11 @@
             background-color: white;
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         }
 
-        th, td {
+        th,
+        td {
             padding: 12px 15px;
             text-align: left;
             border-bottom: 1px solid #ddd;
@@ -116,58 +118,59 @@
         .delete-link {
             color: #E74C3C;
         }
-
     </style>
 </head>
+
 <body>
 
-<h2>Lista de Autores</h2>
+    <h2>Lista de Autores</h2>
 
-<form th:action="@{/autores/buscar}" method="get" class="search-form">
-    <input type="number" name="idBusqueda" placeholder="Buscar por ID" required/>
-    <button type="submit">Buscar</button>
-    <a th:href="@{/autores}">Ver Todos</a>
-</form>
+    <form th:action="@{/autores/buscar}" method="get" class="search-form">
+        <input type="number" name="idBusqueda" placeholder="Buscar por ID" required />
+        <button type="submit">Buscar</button>
+        <a th:href="@{/autores}">Ver Todos</a>
+    </form>
 
-<a th:href="@{/autores/nuevo}" class="button">Crear Nuevo Autor</a>
+    <a th:href="@{/autores/nuevo}" class="button">Crear Nuevo Autor</a>
+    <a th:href="@{/generos/crud}" class="button" style="background-color: #27AE60;">Gestionar Géneros</a>
 
-<table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Email</th>
-            <th>Categoría</th>
-            <th>Sitio Web</th>
-            <th>Biografía</th>
-            <th>Agencia</th>
-            <th>Acciones</th>
-            <th>Relaciones</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr th:each="autor : ${autores}">
-            <td th:text="${autor.id}"></td>
-            <td th:text="${autor.nombreCompleto}"></td>
-            <td th:text="${autor.emailContacto}"></td>
-            <td th:text="${autor.categoria}"></td>
-            <td th:text="${autor.fichaAutor != null ? autor.fichaAutor.sitioWeb : '—'}"></td>
-            <td th:text="${autor.fichaAutor != null ? autor.fichaAutor.biografiaBreve : '—'}"></td>
-            <td th:text="${autor.fichaAutor != null ? autor.fichaAutor.agenciaLiteraria : '—'}"></td>
-            <td>
-                <a th:href="@{/autores/editar/{id}(id=${autor.id})}" class="action-link">Editar</a>
-                <a th:href="@{/autores/eliminar/{id}(id=${autor.id})}"
-                   onclick="return confirm('¿Está seguro de eliminar este autor y todas sus relaciones?');"
-                   class="action-link delete-link">Eliminar</a>
-            </td>
-            <td>
-                <a th:href="@{/fichas/{autorId}(autorId=${autor.id})}" class="action-link">Ver Ficha</a>
-                <a th:href="@{/autores/libros/{autorId}(autorId=${autor.id})}" class="action-link">Ver Libros</a>
-                <a th:href="@{/generos/asignar/{autorId}(autorId=${autor.id})}" class="action-link">Asignar Géneros</a>
-            </td>
-        </tr>
-    </tbody>
-</table>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Categoría</th>
+                <th>Sitio Web</th>
+                <th>Biografía</th>
+                <th>Agencia</th>
+                <th>Acciones</th>
+                <th>Relaciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="autor : ${autores}">
+                <td th:text="${autor.id}"></td>
+                <td th:text="${autor.nombreCompleto}"></td>
+                <td th:text="${autor.emailContacto}"></td>
+                <td th:text="${autor.categoria}"></td>
+                <td th:text="${autor.fichaAutor != null ? autor.fichaAutor.sitioWeb : '—'}"></td>
+                <td th:text="${autor.fichaAutor != null ? autor.fichaAutor.biografiaBreve : '—'}"></td>
+                <td th:text="${autor.fichaAutor != null ? autor.fichaAutor.agenciaLiteraria : '—'}"></td>
+                <td>
+                    <a th:href="@{/autores/editar/{id}(id=${autor.id})}" class="action-link">Editar</a>
+                    <a th:href="@{/autores/eliminar/{id}(id=${autor.id})}"
+                        onclick="return confirm('¿Está seguro de eliminar este autor y todas sus relaciones?');"
+                        class="action-link delete-link">Eliminar</a>
+                </td>
+                <td>
+                    <a th:href="@{/fichas/{autorId}(autorId=${autor.id})}" class="action-link">Ver Ficha</a>
+                    <a th:href="@{/autores/libros/{autorId}(autorId=${autor.id})}" class="action-link">Ver Libros</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 
 </body>
+
 </html>

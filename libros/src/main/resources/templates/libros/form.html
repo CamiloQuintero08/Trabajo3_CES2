@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title th:text="${libro.id == 0} ? 'Nuevo Libro' : 'Editar Libro'">Formulario Libro</title>
@@ -33,7 +34,9 @@
             font-weight: 600;
         }
 
-        .form-group { margin-bottom: 20px; }
+        .form-group {
+            margin-bottom: 20px;
+        }
 
         label {
             display: block;
@@ -104,65 +107,116 @@
             transform: translateY(-1px);
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
+
+        /* Estilos para checkboxes de géneros */
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px;
+            background-color: #F8F9FA;
+            border-radius: 6px;
+            border: 1px solid #BDC3C7;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .checkbox-item:hover {
+            background-color: #ECF0F1;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .form-hint {
+            display: block;
+            margin-top: 5px;
+            color: #7F8C8D;
+            font-size: 0.85em;
+            font-style: italic;
+        }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h2 th:text="${libro.id == 0} ? 'Nuevo Libro' : 'Editar Libro'"></h2>
+        <h2 th:text="${libro.id == 0} ? 'Nuevo Libro' : 'Editar Libro'"></h2>
 
-    <form th:action="@{/libros/guardar}" th:object="${libro}" method="post">
+        <form th:action="@{/libros/guardar}" th:object="${libro}" method="post">
 
-        <input type="hidden" th:field="*{id}" />
-        <input type="hidden" th:field="*{autorId}" />
+            <input type="hidden" th:field="*{id}" />
+            <input type="hidden" th:field="*{autorId}" />
 
-        <!-- TÍTULO -->
-        <div class="form-group">
-            <label for="titulo">Título:</label>
-            <input type="text" id="titulo" th:field="*{titulo}" placeholder="Ingrese el título" class="input-field" />
-            <span th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}" class="error-msg"></span>
-        </div>
+            <!-- TÍTULO -->
+            <div class="form-group">
+                <label for="titulo">Título:</label>
+                <input type="text" id="titulo" th:field="*{titulo}" placeholder="Ingrese el título"
+                    class="input-field" />
+                <span th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}" class="error-msg"></span>
+            </div>
 
-        <!-- ISBN -->
-        <div class="form-group">
-            <label for="isbn">ISBN:</label>
-            <input type="text" id="isbn" th:field="*{isbn}" placeholder="Ingrese el ISBN" class="input-field"/>
-            <span th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}" class="error-msg"></span>
-        </div>
+            <!-- ISBN -->
+            <div class="form-group">
+                <label for="isbn">ISBN:</label>
+                <input type="text" id="isbn" th:field="*{isbn}" placeholder="Ingrese el ISBN" class="input-field" />
+                <span th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}" class="error-msg"></span>
+            </div>
 
-        <!-- NUMERO DE PÁGINAS -->
-        <div class="form-group">
-            <label for="numeroPaginas">Número de páginas:</label>
-            <input type="number" id="numeroPaginas" th:field="*{numeroPaginas}" placeholder="Ej: 230" class="input-field"/>
-            <span th:if="${#fields.hasErrors('numeroPaginas')}" th:errors="*{numeroPaginas}" class="error-msg"></span>
-        </div>
+            <!-- NUMERO DE PÁGINAS -->
+            <div class="form-group">
+                <label for="numeroPaginas">Número de páginas:</label>
+                <input type="number" id="numeroPaginas" th:field="*{numeroPaginas}" placeholder="Ej: 230"
+                    class="input-field" />
+                <span th:if="${#fields.hasErrors('numeroPaginas')}" th:errors="*{numeroPaginas}"
+                    class="error-msg"></span>
+            </div>
 
-        <!-- FECHA PUBLICACIÓN -->
-        <div class="form-group">
-            <label for="fechaPublicacion">Fecha de publicación:</label>
-            <input type="date" id="fechaPublicacion" th:field="*{fechaPublicacion}" class="input-field"/>
-            <span th:if="${#fields.hasErrors('fechaPublicacion')}" th:errors="*{fechaPublicacion}" class="error-msg"></span>
-        </div>
+            <!-- FECHA PUBLICACIÓN -->
+            <div class="form-group">
+                <label for="fechaPublicacion">Fecha de publicación:</label>
+                <input type="date" id="fechaPublicacion" th:field="*{fechaPublicacion}" class="input-field" />
+                <span th:if="${#fields.hasErrors('fechaPublicacion')}" th:errors="*{fechaPublicacion}"
+                    class="error-msg"></span>
+            </div>
 
-        <!-- GÉNERO -->
-        <div class="form-group">
-            <label for="genero">Género:</label>
-            <select id="genero" th:field="*{genero}" class="input-field">
-                <option value="" disabled>-- Seleccione Género --</option>
-                <option th:each="g : ${generos}" th:value="${g}" th:text="${g}"></option>
-            </select>
-            <span th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}" class="error-msg"></span>
-        </div>
+            <!-- GÉNEROS (Selección Múltiple) -->
+            <div class="form-group">
+                <label>Géneros:</label>
+                <div class="checkbox-group">
+                    <div th:each="g : ${generos}" class="checkbox-item">
+                        <input type="checkbox" th:id="'genero_' + ${g.id}" name="generosSeleccionados"
+                            th:value="${g.id}" th:checked="${g.asignado}">
+                        <label th:for="'genero_' + ${g.id}" th:text="${g.nombre}"></label>
+                    </div>
+                </div>
+                <small class="form-hint">Selecciona uno o más géneros para este libro</small>
+            </div>
 
-        <div class="button-group">
-            <button type="submit" class="btn btn-primary">Guardar</button>
-            <a th:href="@{/libros/autor/{autorId}(autorId=${libro.autorId})}" class="btn btn-secondary">Cancelar</a>
-        </div>
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <a th:href="@{/libros/autor/{autorId}(autorId=${libro.autorId})}" class="btn btn-secondary">Cancelar</a>
+            </div>
 
-    </form>
-</div>
+        </form>
+    </div>
 
 </body>
+
 </html>

@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Min;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class Libro {
 
@@ -13,9 +14,6 @@ public class Libro {
 
     @NotEmpty(message = "El título es obligatorio.")
     private String titulo;
-
-    @NotEmpty(message = "El género es obligatorio.")
-    private String genero;
 
     @NotNull(message = "Debe seleccionar un autor.")
     private Integer autorId;
@@ -30,36 +28,91 @@ public class Libro {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaPublicacion;
 
-    public Libro() {}
+    // Campos para manejar múltiples géneros
+    private List<Integer> generosIds; // IDs de géneros seleccionados (para formulario)
+    private List<String> generosNombres; // Nombres de géneros (para visualización)
 
-    public Libro(int id, String titulo, String genero, Integer autorId, String isbn, int numeroPaginas, LocalDate fechaPublicacion) {
+    public Libro() {
+    }
+
+    public Libro(int id, String titulo, Integer autorId, String isbn, int numeroPaginas, LocalDate fechaPublicacion) {
         this.id = id;
         this.titulo = titulo;
-        this.genero = genero;
         this.autorId = autorId;
         this.isbn = isbn;
         this.numeroPaginas = numeroPaginas;
         this.fechaPublicacion = fechaPublicacion;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public int getId() {
+        return id;
+    }
 
-    public String getTitulo() { return titulo; }
-    public void setTitulo(String titulo) { this.titulo = titulo; }
+    public void setId(int id) {
+        this.id = id;
+    }
 
-    public String getGenero() { return genero; }
-    public void setGenero(String genero) { this.genero = genero; }
+    public String getTitulo() {
+        return titulo;
+    }
 
-    public Integer getAutorId() { return autorId; }
-    public void setAutorId(Integer autorId) { this.autorId = autorId; }
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
 
-    public String getIsbn() { return isbn; }
-    public void setIsbn(String isbn) { this.isbn = isbn; }
+    public Integer getAutorId() {
+        return autorId;
+    }
 
-    public int getNumeroPaginas() { return numeroPaginas; }
-    public void setNumeroPaginas(int numeroPaginas) { this.numeroPaginas = numeroPaginas; }
+    public void setAutorId(Integer autorId) {
+        this.autorId = autorId;
+    }
 
-    public LocalDate getFechaPublicacion() { return fechaPublicacion; }
-    public void setFechaPublicacion(LocalDate fechaPublicacion) { this.fechaPublicacion = fechaPublicacion; }
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
+    }
+
+    public int getNumeroPaginas() {
+        return numeroPaginas;
+    }
+
+    public void setNumeroPaginas(int numeroPaginas) {
+        this.numeroPaginas = numeroPaginas;
+    }
+
+    public LocalDate getFechaPublicacion() {
+        return fechaPublicacion;
+    }
+
+    public void setFechaPublicacion(LocalDate fechaPublicacion) {
+        this.fechaPublicacion = fechaPublicacion;
+    }
+
+    public List<Integer> getGenerosIds() {
+        return generosIds;
+    }
+
+    public void setGenerosIds(List<Integer> generosIds) {
+        this.generosIds = generosIds;
+    }
+
+    public List<String> getGenerosNombres() {
+        return generosNombres;
+    }
+
+    public void setGenerosNombres(List<String> generosNombres) {
+        this.generosNombres = generosNombres;
+    }
+
+    // Método helper para obtener géneros como string separado por comas
+    public String getGenerosString() {
+        if (generosNombres == null || generosNombres.isEmpty()) {
+            return "Sin género";
+        }
+        return String.join(", ", generosNombres);
+    }
 }

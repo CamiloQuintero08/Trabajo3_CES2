@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>Libros del Autor</title>
 
     <style>
-
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #ECF0F1;
@@ -160,61 +160,61 @@
             background-color: #7F8C8D;
             transform: translateY(-1px);
         }
-
     </style>
 </head>
 
 <body>
 
-<div class="container-list">
+    <div class="container-list">
 
-    <div class="top-actions">
-        <h1>Libros de <span th:text="${autor.nombreCompleto}">[Nombre del Autor]</span></h1>
-        <a th:href="@{/libros/nuevo/{autorId}(autorId=${autor.id})}" class="btn-new">+ Nuevo Libro</a>
+        <div class="top-actions">
+            <h1>Libros de <span th:text="${autor.nombreCompleto}">[Nombre del Autor]</span></h1>
+            <a th:href="@{/libros/nuevo/{autorId}(autorId=${autor.id})}" class="btn-new">+ Nuevo Libro</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Géneros</th>
+                    <th>ISBN</th>
+                    <th>Páginas</th>
+                    <th>Fecha Publicación</th>
+                    <th style="width: 160px; text-align: center;">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="libro : ${libros}">
+                    <td th:text="${libro.id}"></td>
+                    <td th:text="${libro.titulo}"></td>
+                    <td th:text="${libro.generosString}"></td>
+                    <td th:text="${libro.isbn}"></td>
+                    <td th:text="${libro.numeroPaginas}"></td>
+                    <td th:text="${libro.fechaPublicacion}"></td>
+
+                    <td style="text-align: center;">
+                        <a th:href="@{/libros/editar/{libroId}(libroId=${libro.id})}" class="action-link">Editar</a>
+                        <span class="separator">|</span>
+                        <a th:href="@{/libros/eliminar/{libroId}(libroId=${libro.id})}"
+                            onclick="return confirm('¿Eliminar este libro?');"
+                            class="action-link delete-link">Eliminar</a>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(libros)}" class="empty-row">
+                    <td colspan="7">No hay libros registrados para este autor.</td>
+                </tr>
+
+            </tbody>
+        </table>
+
+        <a th:href="@{/autores}" class="btn-volver">← Volver a Autores</a>
+
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Título</th>
-                <th>Género</th>
-                <th>ISBN</th>
-                <th>Páginas</th>
-                <th>Fecha Publicación</th>
-                <th style="width: 160px; text-align: center;">Acciones</th>
-            </tr>
-        </thead>
-
-        <tbody>
-
-            <tr th:each="libro : ${libros}">
-                <td th:text="${libro.id}"></td>
-                <td th:text="${libro.titulo}"></td>
-                <td th:text="${libro.genero}"></td>
-                <td th:text="${libro.isbn}"></td>
-                <td th:text="${libro.numeroPaginas}"></td>
-                <td th:text="${libro.fechaPublicacion}"></td>
-
-                <td style="text-align: center;">
-                    <a th:href="@{/libros/editar/{libroId}(libroId=${libro.id})}" class="action-link">Editar</a>
-                    <span class="separator">|</span>
-                    <a th:href="@{/libros/eliminar/{libroId}(libroId=${libro.id})}"
-                       onclick="return confirm('¿Eliminar este libro?');"
-                       class="action-link delete-link">Eliminar</a>
-                </td>
-            </tr>
-
-            <tr th:if="${#lists.isEmpty(libros)}" class="empty-row">
-                <td colspan="7">No hay libros registrados para este autor.</td>
-            </tr>
-
-        </tbody>
-    </table>
-
-    <a th:href="@{/autores}" class="btn-volver">← Volver a Autores</a>
-
-</div>
-
 </body>
+
 </html>

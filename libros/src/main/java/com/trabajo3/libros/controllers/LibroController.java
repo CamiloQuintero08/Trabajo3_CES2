@@ -11,11 +11,12 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.trabajo3.libros.models.Autor;
-import com.trabajo3.libros.models.GeneroLibro;
 import com.trabajo3.libros.models.Libro;
 import com.trabajo3.libros.repositories.AutorRepository;
+import com.trabajo3.libros.repositories.GeneroRepository;
 import com.trabajo3.libros.repositories.LibroRepository;
 
 import jakarta.validation.Valid;
@@ -29,6 +30,9 @@ public class LibroController {
 
     @Autowired
     private AutorRepository autorRepo;
+
+    @Autowired
+    private GeneroRepository generoRepo;
 
     @GetMapping("/autor/{autorId}")
     public String listarPorAutor(@PathVariable int autorId, Model model) {
@@ -49,14 +53,15 @@ public class LibroController {
     @GetMapping("/nuevo/{autorId}")
     public String nuevo(@PathVariable int autorId, Model model) {
         Autor autor = autorRepo.buscarPorId(autorId);
-        if (autor == null) return "redirect:/autores";
+        if (autor == null)
+            return "redirect:/autores";
 
         Libro libro = new Libro();
         libro.setAutorId(autorId);
 
         model.addAttribute("autor", autor);
         model.addAttribute("libro", libro);
-        model.addAttribute("generos", GeneroLibro.values()); // lista de géneros
+        model.addAttribute("generos", generoRepo.listar()); // lista de géneros para checkboxes
 
         return "libros/form";
     }
@@ -64,30 +69,36 @@ public class LibroController {
     @GetMapping("/editar/{libroId}")
     public String editar(@PathVariable int libroId, Model model) {
         Libro libro = libroRepo.buscarPorId(libroId);
-        if (libro == null) return "redirect:/autores";
+        if (libro == null)
+            return "redirect:/autores";
 
         Autor autor = autorRepo.buscarPorId(libro.getAutorId());
 
         model.addAttribute("autor", autor);
         model.addAttribute("libro", libro);
-        model.addAttribute("generos", GeneroLibro.values()); // lista de géneros
+        model.addAttribute("generos", generoRepo.listarGenerosConEstadoLibro(libroId)); // géneros con estado
 
         return "libros/form";
     }
 
     @PostMapping("/guardar")
     public String guardar(@Valid @ModelAttribute("libro") Libro libro,
-                          BindingResult result,
-                          Model model) {
+            BindingResult result,
+            @RequestParam(required = false) List<Integer> generosSeleccionados,
+            Model model) {
 
         Autor autor = autorRepo.buscarPorId(libro.getAutorId());
-        if (autor == null) return "redirect:/autores";
+        if (autor == null)
+            return "redirect:/autores";
 
         if (result.hasErrors()) {
             model.addAttribute("autor", autor);
-            model.addAttribute("generos", GeneroLibro.values());
+            model.addAttribute("generos", generoRepo.listar());
             return "libros/form";
         }
+
+        // Asignar los géneros seleccionados al libro
+        libro.setGenerosIds(generosSeleccionados);
 
         if (libro.getId() == 0) {
             libroRepo.crear(libro);
@@ -101,7 +112,8 @@ public class LibroController {
     @GetMapping("/eliminar/{libroId}")
     public String eliminar(@PathVariable int libroId) {
         Libro libro = libroRepo.buscarPorId(libroId);
-        if (libro == null) return "redirect:/autores";
+        if (libro == null)
+            return "redirect:/autores";
 
         libroRepo.eliminar(libroId);
 

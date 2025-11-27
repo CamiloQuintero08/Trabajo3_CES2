@@ -14,7 +14,7 @@ public class GeneroRepository {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    // --- CRUD ESTÁNDAR ---
+    // ---------- CRUD estándar ----------
     public List<Genero> listar() {
         String sql = "SELECT id, nombre_genero AS nombre, descripcion, publico_objetivo, popularidad_nivel FROM genero";
         return jdbcTemplate.query(sql, (rs, rowNum) -> {
@@ -51,22 +51,22 @@ public class GeneroRepository {
     }
 
     public void editar(Genero g) {
-        String sql = "UPDATE genero SET nombre_genero=?, descripcion=?, publico_objetivo=?, popularidad_nivel=? WHERE id=?";
+        String sql = "UPDATE genero SET nombre_genero = ?, descripcion = ?, publico_objetivo = ?, popularidad_nivel = ? WHERE id = ?";
         jdbcTemplate.update(sql, g.getNombre(), g.getDescripcion(), g.getPublicoObjetivo(), g.getPopularidadNivel(), g.getId());
     }
 
     public void eliminar(int id) {
-        jdbcTemplate.update("DELETE FROM autor_genero WHERE genero_id = ?", id);
+        // Primero eliminamos las asignaciones con libros
+        jdbcTemplate.update("DELETE FROM libro_genero WHERE genero_id = ?", id);
+        // Luego eliminamos el género
         jdbcTemplate.update("DELETE FROM genero WHERE id = ?", id);
     }
 
-    // --- RELACIÓN N:M CON AUTOR ---
-    public List<Genero> listarGenerosConEstado(int autorId) {
-        String sql =
-            "SELECT g.id, g.nombre_genero AS nombre, g.descripcion, g.publico_objetivo, g.popularidad_nivel, " +
-            "CASE WHEN ag.autor_id IS NOT NULL THEN TRUE ELSE FALSE END AS asignado " +
-            "FROM genero g " +
-            "LEFT JOIN autor_genero ag ON g.id = ag.genero_id AND ag.autor_id = ?";
+    // ---------- RELACIÓN N:M CON LIBRO ----------
+    public List<Genero> listarGenerosConEstadoLibro(int libroId) {
+        String sql = "SELECT g.id, g.nombre_genero AS nombre, g.descripcion, g.publico_objetivo, g.popularidad_nivel, " +
+                "CASE WHEN lg.libro_id IS NOT NULL THEN TRUE ELSE FALSE END AS asignado " +
+                "FROM genero g LEFT JOIN libro_genero lg ON g.id = lg.genero_id AND lg.libro_id = ?";
         return jdbcTemplate.query(sql, (rs, rowNum) -> {
             Genero g = new Genero();
             g.setId(rs.getInt("id"));
@@ -76,14 +76,19 @@ public class GeneroRepository {
             g.setPopularidadNivel(rs.getInt("popularidad_nivel"));
             g.setAsignado(rs.getBoolean("asignado"));
             return g;
-        }, autorId);
+        }, libroId);
     }
 
-    public void eliminarAsignaciones(int autorId) {
-        jdbcTemplate.update("DELETE FROM autor_genero WHERE autor_id = ?", autorId);
+    public void eliminarAsignacionesLibro(int libroId) {
+        jdbcTemplate.update("DELETE FROM libro_genero WHERE libro_id = ?", libroId);
     }
 
-    public void asignarGenero(int autorId, int generoId) {
-        jdbcTemplate.update("INSERT INTO autor_genero (autor_id, genero_id) VALUES (?, ?)", autorId, generoId);
+    public void asignarGeneroALibro(int libroId, int generoId) {
+        jdbcTemplate.update("INSERT INTO libro_genero (libro_id, genero_id) VALUES (?, ?)", libroId, generoId);
+    }
+
+    public List<Integer> obtenerGenerosIdsDeLibro(int libroId) {
+        String sql = "SELECT genero_id FROM libro_genero WHERE libro_id = ?";
+        return jdbcTemplate.queryForList(sql, Integer.class, libroId);
     }
 }

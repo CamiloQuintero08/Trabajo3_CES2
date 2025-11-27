@@ -12,8 +12,6 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.time.LocalDate;
 import java.util.List;
 
 @Repository
@@ -43,13 +41,15 @@ public class AutorRepository implements DAO<Autor> {
     @Override
     public void crear(Autor autor) {
         String sql = "INSERT INTO autor (nombre_completo, email_contacto, categoria, fecha_nacimiento) VALUES (?, ?, ?, ?)";
-        jdbcTemplate.update(sql, autor.getNombreCompleto(), autor.getEmailContacto(), autor.getCategoria().name(), autor.getFechaNacimiento());
+        jdbcTemplate.update(sql, autor.getNombreCompleto(), autor.getEmailContacto(), autor.getCategoria().name(),
+                autor.getFechaNacimiento());
     }
 
     @Override
     public void editar(Autor autor) {
         String sql = "UPDATE autor SET nombre_completo=?, email_contacto=?, categoria=?, fecha_nacimiento=? WHERE id=?";
-        jdbcTemplate.update(sql, autor.getNombreCompleto(), autor.getEmailContacto(), autor.getCategoria().name(), autor.getFechaNacimiento(), autor.getId());
+        jdbcTemplate.update(sql, autor.getNombreCompleto(), autor.getEmailContacto(), autor.getCategoria().name(),
+                autor.getFechaNacimiento(), autor.getId());
     }
 
     @Override
