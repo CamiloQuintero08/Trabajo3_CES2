@@ -1,47 +1,83 @@
 package com.trabajo3.libros.models;
 
-import jakarta.validation.constraints.Min;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
 
+@Entity
+@Table(name = "ficha_autor")
 public class FichaAutor {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @NotNull(message = "El ID del autor es obligatorio.")
-    @Min(value = 1, message = "ID de autor inválido.")
+    @Column(name = "autor_id", insertable = false, updatable = false)
     private Integer autorId;
 
+    @OneToOne
+    @JoinColumn(name = "autor_id")
+    private Autor autor;
+
     @NotEmpty(message = "El sitio web es obligatorio")
+    @Column(name = "sitio_web")
     private String sitioWeb;
 
     @NotEmpty(message = "La biografía es obligatoria")
+    @Column(name = "biografia_breve")
     private String biografiaBreve;
 
     @NotEmpty(message = "La agencia literaria es obligatoria")
+    @Column(name = "agencia_literaria")
     private String agenciaLiteraria;
 
-    // Referencia opcional al Autor
-    private Autor autor;
+    public FichaAutor() {
+    }
 
-    public FichaAutor() {}
+    public int getId() {
+        return id;
+    }
 
-    // Getters y Setters
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public void setId(int id) {
+        this.id = id;
+    }
 
-    public Integer getAutorId() { return autorId; }
-    public void setAutorId(Integer autorId) { this.autorId = autorId; }
+    public Integer getAutorId() {
+        return autorId;
+    }
 
-    public String getSitioWeb() { return sitioWeb; }
-    public void setSitioWeb(String sitioWeb) { this.sitioWeb = sitioWeb; }
+    public void setAutorId(Integer autorId) {
+        this.autorId = autorId;
+    }
 
-    public String getBiografiaBreve() { return biografiaBreve; }
-    public void setBiografiaBreve(String biografiaBreve) { this.biografiaBreve = biografiaBreve; }
+    public Autor getAutor() {
+        return autor;
+    }
 
-    public String getAgenciaLiteraria() { return agenciaLiteraria; }
-    public void setAgenciaLiteraria(String agenciaLiteraria) { this.agenciaLiteraria = agenciaLiteraria; }
+    public void setAutor(Autor autor) {
+        this.autor = autor;
+    }
 
-    public Autor getAutor() { return autor; }
-    public void setAutor(Autor autor) { this.autor = autor; }
+    public String getSitioWeb() {
+        return sitioWeb;
+    }
+
+    public void setSitioWeb(String sitioWeb) {
+        this.sitioWeb = sitioWeb;
+    }
+
+    public String getBiografiaBreve() {
+        return biografiaBreve;
+    }
+
+    public void setBiografiaBreve(String biografiaBreve) {
+        this.biografiaBreve = biografiaBreve;
+    }
+
+    public String getAgenciaLiteraria() {
+        return agenciaLiteraria;
+    }
+
+    public void setAgenciaLiteraria(String agenciaLiteraria) {
+        this.agenciaLiteraria = agenciaLiteraria;
+    }
 }

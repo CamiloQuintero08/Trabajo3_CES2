@@ -20,7 +20,7 @@ public class GeneroController {
     // --- CRUD BÁSICO ---
     @GetMapping("/crud")
     public String listarCrud(Model model) {
-        model.addAttribute("generos", generoRepository.listar());
+        model.addAttribute("generos", generoRepository.findAll());
         return "genero/crud_list";
     }
 
@@ -32,18 +32,20 @@ public class GeneroController {
     }
 
     @PostMapping("/guardar/crud")
-    public String guardarCrud(@Valid @ModelAttribute Genero genero, BindingResult result, RedirectAttributes flash) {
+    public String guardarCrud(@Valid @ModelAttribute Genero genero, BindingResult result, RedirectAttributes flash,
+            Model model) {
         if (result.hasErrors()) {
+            model.addAttribute("accion", "Crear");
             return "genero/crud_form";
         }
-        generoRepository.crear(genero);
+        generoRepository.save(genero);
         flash.addFlashAttribute("success", "Género creado con éxito.");
         return "redirect:/generos/crud";
     }
 
     @GetMapping("/editar/{id}")
     public String mostrarFormularioEditar(@PathVariable int id, Model model) {
-        Genero genero = generoRepository.buscarPorId(id);
+        Genero genero = generoRepository.findById(id).orElse(null);
         if (genero == null)
             return "redirect:/generos/crud";
         model.addAttribute("genero", genero);
@@ -52,17 +54,20 @@ public class GeneroController {
     }
 
     @PostMapping("/actualizar/crud")
-    public String actualizarCrud(@Valid @ModelAttribute Genero genero, BindingResult result, RedirectAttributes flash) {
-        if (result.hasErrors())
+    public String actualizarCrud(@Valid @ModelAttribute Genero genero, BindingResult result, RedirectAttributes flash,
+            Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("accion", "Editar");
             return "genero/crud_form";
-        generoRepository.editar(genero);
+        }
+        generoRepository.save(genero);
         flash.addFlashAttribute("success", "Género actualizado con éxito.");
         return "redirect:/generos/crud";
     }
 
     @GetMapping("/eliminar/{id}")
     public String eliminarCrud(@PathVariable int id, RedirectAttributes flash) {
-        generoRepository.eliminar(id);
+        generoRepository.deleteById(id);
         flash.addFlashAttribute("success", "Género eliminado con éxito.");
         return "redirect:/generos/crud";
     }

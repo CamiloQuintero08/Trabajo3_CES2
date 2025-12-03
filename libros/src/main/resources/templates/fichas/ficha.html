@@ -1,33 +1,88 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <title>Ficha del Autor</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #ECF0F1; padding: 30px; display: flex; justify-content: center; }
-        .ficha-container { background: white; padding: 25px 35px; border-radius: 10px; max-width: 600px; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        h1 { color: #3498DB; border-bottom: 2px solid #3498DB; padding-bottom: 10px; margin-bottom: 20px; }
-        p { margin-bottom: 10px; font-size: 1em; }
-        strong { display: inline-block; width: 150px; color: #2C3E50; }
-        .btn { margin-top: 20px; padding: 10px 20px; border-radius: 5px; background-color: #95A5A6; color: white; text-decoration: none; display: inline-block; }
-        .btn:hover { background-color: #7F8C8D; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ECF0F1;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .ficha-container {
+            background: white;
+            padding: 25px 35px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #3498DB;
+            border-bottom: 2px solid #3498DB;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        strong {
+            display: inline-block;
+            width: 150px;
+            color: #2C3E50;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background-color: #95A5A6;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #7F8C8D;
+        }
     </style>
 </head>
+
 <body>
 
-<div class="ficha-container">
-    <h1 th:text="'Ficha de ' + ${autor.nombreCompleto}">Ficha del Autor</h1>
+    <div class="ficha-container">
+        <h1 th:text="'Ficha de ' + ${autor.nombreCompleto}">Ficha del Autor</h1>
 
-    <p><strong>ID:</strong> <span th:text="${autor.id}"></span></p>
-    <p><strong>Email:</strong> <span th:text="${autor.emailContacto}"></span></p>
-    <p><strong>Categoría:</strong> <span th:text="${autor.categoria}"></span></p>
+        <p><strong>ID:</strong> <span th:text="${autor.id}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${autor.emailContacto}"></span></p>
+        <p><strong>Categoría:</strong> <span th:text="${autor.categoria}"></span></p>
 
-    <p><strong>Sitio Web:</strong> <span th:text="${ficha != null ? ficha.sitioWeb : '—'}"></span></p>
-    <p><strong>Biografía:</strong> <span th:text="${ficha != null ? ficha.biografiaBreve : '—'}"></span></p>
-    <p><strong>Agencia:</strong> <span th:text="${ficha != null ? ficha.agenciaLiteraria : '—'}"></span></p>
+        <p><strong>Sitio Web:</strong> <span th:text="${ficha != null ? ficha.sitioWeb : '—'}"></span></p>
+        <p><strong>Biografía:</strong> <span th:text="${ficha != null ? ficha.biografiaBreve : '—'}"></span></p>
+        <p><strong>Agencia:</strong> <span th:text="${ficha != null ? ficha.agenciaLiteraria : '—'}"></span></p>
 
-    <a th:href="@{/autores}" class="btn">← Volver</a>
-    <a th:href="@{/fichas/form/{autorId}(autorId=${autor.id})}" class="btn">Editar Ficha</a>
-</div>
+        <a th:href="@{/autores}" class="btn">← Volver</a>
+
+        <span th:if="${ficha != null}">
+            <a th:href="@{/fichas/form/{autorId}(autorId=${autor.id})}" class="btn">Editar Ficha</a>
+            <a th:href="@{/fichas/eliminar/{autorId}(autorId=${autor.id})}" class="btn"
+                style="background-color: #E74C3C;"
+                onclick="return confirm('¿Estás seguro de eliminar esta ficha?');">Eliminar Ficha</a>
+        </span>
+
+        <span th:if="${ficha == null}">
+            <a th:href="@{/fichas/form/{autorId}(autorId=${autor.id})}" class="btn"
+                style="background-color: #2ECC71;">Crear Ficha</a>
+        </span>
+    </div>
 
 </body>
+
 </html>

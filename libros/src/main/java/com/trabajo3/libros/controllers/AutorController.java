@@ -3,6 +3,7 @@ package com.trabajo3.libros.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -32,9 +33,9 @@ public class AutorController {
 
     @GetMapping
     public String listarAutores(Model model,
-                                @RequestParam(defaultValue = "1") int page) {
+            @RequestParam(defaultValue = "1") int page) {
 
-        List<Autor> autores = autorRepo.listarPaginado(page, 10);
+        List<Autor> autores = autorRepo.findAll(PageRequest.of(page - 1, 10)).getContent();
         model.addAttribute("autores", autores);
         model.addAttribute("currentPage", page);
 
@@ -50,22 +51,22 @@ public class AutorController {
 
     @PostMapping("/guardar")
     public String guardarAutor(@Valid @ModelAttribute("autor") Autor autor,
-                               BindingResult result,
-                               Model model) {
+            BindingResult result,
+            Model model) {
 
         if (result.hasErrors()) {
             model.addAttribute("categorias", CategoriaAutor.values());
             return "autores/form";
         }
 
-        autorRepo.crear(autor);
+        autorRepo.save(autor);
         return "redirect:/autores";
     }
 
     @GetMapping("/editar/{id}")
     public String editarAutor(@PathVariable int id, Model model) {
 
-        Autor autor = autorRepo.buscarPorId(id);
+        Autor autor = autorRepo.findById(id).orElse(null);
         if (autor == null) {
             return "redirect:/autores";
         }
@@ -77,44 +78,34 @@ public class AutorController {
 
     @PostMapping("/actualizar")
     public String actualizarAutor(@Valid @ModelAttribute("autor") Autor autor,
-                                  BindingResult result,
-                                  Model model) {
+            BindingResult result,
+            Model model) {
 
         if (result.hasErrors()) {
             model.addAttribute("categorias", CategoriaAutor.values());
             return "autores/form";
         }
 
-        autorRepo.editar(autor);
+        autorRepo.save(autor);
         return "redirect:/autores";
     }
 
     @GetMapping("/eliminar/{id}")
     public String eliminarAutor(@PathVariable int id) {
-
-        // Eliminar ficha si existe
-        fichaRepo.eliminarPorAutorId(id);
-
-        // Eliminar libros del autor
-        List<Libro> libros = libroRepo.buscarPorAutorId(id);
-        for (Libro libro : libros) {
-            libroRepo.eliminar(libro.getId());
-        }
-
-        autorRepo.eliminar(id);
-
+        // JPA CascadeType.ALL en Autor manejará la eliminación de FichaAutor y Libros
+        autorRepo.deleteById(id);
         return "redirect:/autores";
     }
 
     @GetMapping("/buscar")
     public String buscarPorId(@RequestParam("idBusqueda") int id,
-                              Model model) {
+            Model model) {
 
-        Autor autor = autorRepo.buscarPorId(id);
+        Autor autor = autorRepo.findById(id).orElse(null);
 
         if (autor == null) {
             model.addAttribute("error", "No se encontró el autor");
-            model.addAttribute("autores", autorRepo.listarPaginado(1, 10));
+            model.addAttribute("autores", autorRepo.findAll(PageRequest.of(0, 10)).getContent());
             model.addAttribute("currentPage", 1);
             return "autores/lista";
         }
@@ -127,12 +118,12 @@ public class AutorController {
     @GetMapping("/libros/{autorId}")
     public String verLibrosPorAutor(@PathVariable int autorId, Model model) {
 
-        Autor autor = autorRepo.buscarPorId(autorId);
+        Autor autor = autorRepo.findById(autorId).orElse(null);
         if (autor == null) {
             return "redirect:/autores";
         }
 
-        List<Libro> libros = libroRepo.buscarPorAutorId(autorId);
+        List<Libro> libros = libroRepo.findByAutorId(autorId);
 
         model.addAttribute("autor", autor);
         model.addAttribute("libros", libros);

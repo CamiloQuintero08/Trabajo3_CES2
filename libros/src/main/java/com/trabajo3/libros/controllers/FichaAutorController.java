@@ -26,13 +26,13 @@ public class FichaAutorController {
     @GetMapping("/{autorId}")
     public String verFicha(@PathVariable int autorId, Model model) {
 
-        Autor autor = autorRepo.buscarPorId(autorId);
+        Autor autor = autorRepo.findById(autorId).orElse(null);
         if (autor == null) {
             model.addAttribute("error", "El autor no existe");
             return "redirect:/autores";
         }
 
-        FichaAutor ficha = fichaRepo.buscarPorAutorId(autorId);
+        FichaAutor ficha = fichaRepo.findByAutorId(autorId);
 
         model.addAttribute("autor", autor);
         model.addAttribute("ficha", ficha);
@@ -43,12 +43,12 @@ public class FichaAutorController {
     @GetMapping("/form/{autorId}")
     public String formFicha(@PathVariable int autorId, Model model) {
 
-        Autor autor = autorRepo.buscarPorId(autorId);
+        Autor autor = autorRepo.findById(autorId).orElse(null);
         if (autor == null) {
             return "redirect:/autores";
         }
 
-        FichaAutor ficha = fichaRepo.buscarPorAutorId(autorId);
+        FichaAutor ficha = fichaRepo.findByAutorId(autorId);
         if (ficha == null) {
             ficha = new FichaAutor();
             ficha.setAutorId(autorId);
@@ -66,20 +66,38 @@ public class FichaAutorController {
             BindingResult result,
             Model model) {
 
+        Autor autor = autorRepo.findById(ficha.getAutorId()).orElse(null);
+        if (autor == null) {
+            return "redirect:/autores";
+        }
+
         if (result.hasErrors()) {
-            Autor autor = autorRepo.buscarPorId(ficha.getAutorId());
             model.addAttribute("autor", autor);
             return "fichas/form";
         }
 
-        FichaAutor existente = fichaRepo.buscarPorAutorId(ficha.getAutorId());
+        FichaAutor existente = fichaRepo.findByAutorId(ficha.getAutorId());
 
-        if (existente == null) {
-            fichaRepo.crear(ficha);
+        if (existente != null) {
+            existente.setSitioWeb(ficha.getSitioWeb());
+            existente.setBiografiaBreve(ficha.getBiografiaBreve());
+            existente.setAgenciaLiteraria(ficha.getAgenciaLiteraria());
+            fichaRepo.save(existente);
         } else {
-            fichaRepo.editar(ficha);
+            ficha.setAutor(autor);
+            fichaRepo.save(ficha);
         }
 
         return "redirect:/fichas/" + ficha.getAutorId();
+    }
+
+    @GetMapping("/eliminar/{autorId}")
+    public String eliminarFicha(@PathVariable int autorId) {
+        Autor autor = autorRepo.findById(autorId).orElse(null);
+        if (autor != null) {
+            autor.setFichaAutor(null);
+            autorRepo.save(autor);
+        }
+        return "redirect:/fichas/" + autorId;
     }
 }

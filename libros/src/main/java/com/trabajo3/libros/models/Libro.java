@@ -1,5 +1,6 @@
 package com.trabajo3.libros.models;
 
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Min;
@@ -7,30 +8,49 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.ArrayList;
 
+@Entity
+@Table(name = "libro")
 public class Libro {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     @NotEmpty(message = "El título es obligatorio.")
     private String titulo;
 
     @NotNull(message = "Debe seleccionar un autor.")
+    @Column(name = "autor_id", insertable = false, updatable = false)
     private Integer autorId;
+
+    @ManyToOne
+    @JoinColumn(name = "autor_id")
+    private Autor autor;
 
     @NotEmpty(message = "El ISBN es obligatorio.")
     private String isbn;
 
     @Min(value = 1, message = "El número de páginas debe ser mayor a 0.")
+    @Column(name = "numero_paginas")
     private int numeroPaginas;
 
     @NotNull(message = "La fecha de publicación es obligatoria.")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @Column(name = "fecha_publicacion")
     private LocalDate fechaPublicacion;
 
     // Campos para manejar múltiples géneros
+    @Transient
     private List<Integer> generosIds; // IDs de géneros seleccionados (para formulario)
+
+    @Transient
     private List<String> generosNombres; // Nombres de géneros (para visualización)
+
+    @ManyToMany
+    @JoinTable(name = "libro_genero", joinColumns = @JoinColumn(name = "libro_id"), inverseJoinColumns = @JoinColumn(name = "genero_id"))
+    private List<Genero> generos = new ArrayList<>();
 
     public Libro() {
     }
@@ -108,11 +128,30 @@ public class Libro {
         this.generosNombres = generosNombres;
     }
 
+    public Autor getAutor() {
+        return autor;
+    }
+
+    public void setAutor(Autor autor) {
+        this.autor = autor;
+    }
+
+    public List<Genero> getGeneros() {
+        return generos;
+    }
+
+    public void setGeneros(List<Genero> generos) {
+        this.generos = generos;
+    }
+
     // Método helper para obtener géneros como string separado por comas
     public String getGenerosString() {
-        if (generosNombres == null || generosNombres.isEmpty()) {
-            return "Sin género";
+        if (generos != null && !generos.isEmpty()) {
+            return generos.stream().map(Genero::getNombre).collect(java.util.stream.Collectors.joining(", "));
         }
-        return String.join(", ", generosNombres);
+        if (generosNombres != null && !generosNombres.isEmpty()) {
+            return String.join(", ", generosNombres);
+        }
+        return "Sin género";
     }
 }
